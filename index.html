@@ -1,97 +1,283 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Morning Bell Shop</title>
+<title>Morning Bell | Supermarket & Grocery Store</title>
+
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;color:#222}
-header{background:#176b3a;color:white;padding:22px;text-align:center}
-header h1{margin:0}
-nav{background:#fff;padding:12px;text-align:center}
-nav button{margin:4px;padding:10px;border:0;border-radius:6px;background:#176b3a;color:white}
-main{padding:15px;max-width:900px;margin:auto}
-#products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.product{background:white;padding:12px;border-radius:10px;text-align:center;box-shadow:0 1px 5px #ccc}
-.product img{width:100%;height:100px;object-fit:contain}
-.product button,.order{background:#176b3a;color:white;border:0;padding:9px;border-radius:6px}
-#cart{background:white;padding:15px;margin-top:20px;border-radius:10px}
-footer{text-align:center;padding:20px;color:#555}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f5f8f4;
+  color:#243328;
+}
+header{
+  background:linear-gradient(135deg,#075c38,#15965a);
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+}
+.logo{font-size:38px;margin:0}
+header p{margin:8px 0}
+.tagline{color:#e6ffd9}
+.hero{
+  margin:18px auto;
+  max-width:1100px;
+  border-radius:20px;
+  padding:30px 20px;
+  background:linear-gradient(120deg,#e1f5df,#fff1c8);
+  text-align:center;
+}
+.hero h2{font-size:27px;color:#075c38}
+.hero p{font-size:16px}
+.hero button,.order{
+  background:#087b46;
+  color:white;
+  border:0;
+  padding:13px 20px;
+  border-radius:10px;
+  font-size:15px;
+  cursor:pointer;
+}
+main{max-width:1100px;margin:auto;padding:15px}
+.section-title{text-align:center;color:#075c38}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  padding:14px;
+  background:white;
+}
+nav button{
+  background:#e4f3e8;
+  color:#075c38;
+  border:1px solid #c9e5d1;
+  border-radius:20px;
+  padding:10px 15px;
+  cursor:pointer;
+}
+nav button:focus,nav button:hover{
+  background:#087b46;color:white
+}
+#products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:15px;
+}
+.product{
+  background:white;
+  padding:12px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 3px 12px #00000012;
+  border:1px solid #e7eee7;
+}
+.product img{
+  width:100%;
+  height:125px;
+  object-fit:contain;
+  border-radius:10px;
+  background:#f8faf7;
+}
+.product h3{font-size:17px;margin:10px 0 5px}
+.product p{margin:5px;color:#66756a}
+.price{color:#087b46!important;font-weight:bold}
+.product button{
+  background:#087b46;
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:10px;
+  width:100%;
+  cursor:pointer;
+}
+#cart{
+  background:white;
+  padding:18px;
+  margin-top:25px;
+  border-radius:15px;
+  box-shadow:0 3px 12px #00000012;
+}
+.cart-line{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 0;
+  border-bottom:1px solid #eee;
+}
+.qty button{
+  border:0;
+  background:#e1f3e6;
+  color:#075c38;
+  padding:5px 10px;
+  border-radius:5px;
+}
+.order{width:100%;margin-top:15px}
+footer{
+  background:#073d29;
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  margin-top:30px;
+}
+.note{font-size:13px;color:#777}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Morning Bell Shop</h1>
-<p>Supermarket & Grocery Store</p>
-<p>Banuchhapar, Bettiah, Bihar</p>
+  <div class="logo">🔔 Morning Bell</div>
+  <h1>Morning Bell Banuchhapar, Bettiah</h1>
+  <p>Supermarket & Grocery Store</p>
+  <p class="tagline">आपकी रोज़मर्रा की खरीदारी का भरोसेमंद साथी</p>
 </header>
+
+<div class="hero">
+  <h2>Welcome to Morning Bell!</h2>
+  <p>हर रोज़ का सामान अब ऑनलाइन ऑर्डर करें।</p>
+  <p>Shop Your Daily Essentials in One Place</p>
+  <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+    Shop Now / खरीदारी करें
+  </button>
+</div>
+
 <nav>
-<button onclick="showCategory('All')">All</button>
-<button onclick="showCategory('Grocery')">Grocery</button>
-<button onclick="showCategory('Snacks')">Snacks</button>
-<button onclick="showCategory('Chocolate')">Chocolate</button>
-<button onclick="showCategory('Home')">Home Care</button>
+  <button onclick="showCategory('All')">All / सभी</button>
+  <button onclick="showCategory('Grocery')">Grocery / किराना</button>
+  <button onclick="showCategory('Snacks')">Snacks / नाश्ता</button>
+  <button onclick="showCategory('Chocolate')">Chocolate</button>
+  <button onclick="showCategory('Home')">Home Care</button>
 </nav>
+
 <main>
-<h2>हमारे सामान / Our Products</h2>
-<p>Demo prices – दुकान से वास्तविक कीमत की पुष्टि करें।</p>
+<h2 class="section-title">🛒 हमारे सामान / Our Products</h2>
+<p class="note" style="text-align:center">
+  दिखाई गई कीमतें Demo हैं। वास्तविक कीमत दुकान से पूछें।
+</p>
+
 <div id="products"></div>
+
 <div id="cart">
-<h2>आपका Cart</h2>
-<div id="cartItems">अभी Cart खाली है।</div>
-<h3 id="total">Total: ₹0</h3>
-<button class="order" onclick="orderNow()">WhatsApp पर Order करें</button>
+  <h2>🛍️ आपका Cart / Your Cart</h2>
+  <div id="cartItems">अभी Cart खाली है।</div>
+  <h3 id="total">Total: ₹0</h3>
+  <p class="note">डिलीवरी चार्ज ऑर्डर के स्थान के अनुसार दुकान से पुष्टि होगा।</p>
+  <button class="order" onclick="orderNow()">
+    WhatsApp पर Order करें
+  </button>
 </div>
 </main>
+
 <footer>
-<p>पता: Sant Kabir Road, Naveen Colony, Banuchhapar, Bettiah, Bihar 845438</p>
-<p>खुलने का समय: रोज़ सुबह 9 बजे से रात 9 बजे तक</p>
-<p>WhatsApp: +91 99550 09936</p>
+  <h2>🔔 Morning Bell</h2>
+  <p>Morning Bell Supermarket & Grocery Store</p>
+  <p>पता: Sant Kabir Road, Naveen Colony, Banuchhapar, Bettiah, Bihar 845438</p>
+  <p>समय: रोज़ सुबह 9 बजे से रात 9 बजे तक</p>
+  <p>WhatsApp: +91 99550 09936</p>
+  <p>Thank You for Shopping With Us ❤️</p>
 </footer>
+
 <script>
 const items=[
-["Rice","चावल", "Grocery",60],
-["Wheat Flour","आटा","Grocery",40],
-["Dal","दाल","Grocery",100],
-["Sugar","चीनी","Grocery",45],
-["Cooking Oil","तेल","Grocery",150],
-["Salt","नमक","Grocery",25],
-["Biscuits","बिस्कुट","Snacks",20],
-["Chips","चिप्स","Snacks",20],
-["Namkeen","नमकीन","Snacks",40],
-["Dairy Milk","डेयरी मिल्क","Chocolate",40],
-["Dairy Milk Silk","सिल्क","Chocolate",80],
-["KitKat","किटकैट","Chocolate",30],
-["5 Star","5 स्टार","Chocolate",20],
-["Munch","मंच","Chocolate",10],
-["Soap","साबुन","Home",35],
-["Shampoo","शैम्पू","Home",90],
-["Toothpaste","टूथपेस्ट","Home",60],
-["Detergent","कपड़े धोने का पाउडर","Home",100],
-["Dishwash","बर्तन धोने का साबुन","Home",35]
+["Rice","चावल","Grocery",60,"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400"],
+["Wheat Flour","आटा","Grocery",40,"https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=400"],
+["Dal","दाल","Grocery",100,"https://images.unsplash.com/photo-1515543904379-3d757ffee810?w=400"],
+["Sugar","चीनी","Grocery",45,"https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=400"],
+["Cooking Oil","तेल","Grocery",150,"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400"],
+["Salt","नमक","Grocery",25,"https://images.unsplash.com/photo-1518110925495-5fe2fda0442d?w=400"],
+["Biscuits","बिस्कुट","Snacks",20,"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400"],
+["Chips","चिप्स","Snacks",20,"https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=400"],
+["Namkeen","नमकीन","Snacks",40,"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400"],
+["Dairy Milk","डेयरी मिल्क","Chocolate",40,"https://images.unsplash.com/photo-1511381939415-e44015466834?w=400"],
+["Dairy Milk Silk","सिल्क","Chocolate",80,"https://images.unsplash.com/photo-1548907040-4d42f6b2b8d5?w=400"],
+["KitKat","किटकैट","Chocolate",30,"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400"],
+["5 Star","5 स्टार","Chocolate",20,"https://images.unsplash.com/photo-1511381939415-e44015466834?w=400"],
+["Munch","मंच","Chocolate",10,"https://images.unsplash.com/photo-1548907040-4d42f6b2b8d5?w=400"],
+["Soap","साबुन","Home",35,"https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=400"],
+["Shampoo","शैम्पू","Home",90,"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400"],
+["Toothpaste","टूथपेस्ट","Home",60,"https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400"],
+["Detergent","कपड़े धोने का पाउडर","Home",100,"https://images.unsplash.com/photo-1585421514738-01798e348b17?w=400"],
+["Dishwash","बर्तन धोने का साबुन","Home",35,"https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=400"]
 ];
+
 let cart={};
+
 function showCategory(cat){
-let list=cat==="All"?items:items.filter(x=>x[2]===cat);
-document.getElementById("products").innerHTML=list.map((p)=>{
-let i=items.indexOf(p);
-return `<div class="product"><h3>${p[0]}</h3><p>${p[1]}</p><p>₹${p[3]} (Demo)</p><button onclick="add(${i})">Add to Cart</button></div>`;
-}).join("");
+  let list=cat==="All"?items:items.filter(x=>x[2]===cat);
+
+  document.getElementById("products").innerHTML=list.map(p=>{
+    let i=items.indexOf(p);
+    return `
+      <div class="product">
+        <img src="${p[4]}" alt="${p[0]}"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <div style="display:none;font-size:55px;padding:25px">🛒</div>
+        <h3>${p[0]}</h3>
+        <p>${p[1]}</p>
+        <p class="price">₹${p[3]} (Demo)</p>
+        <button onclick="add(${i})">Add to Cart</button>
+      </div>`;
+  }).join("");
 }
-function add(i){cart[i]=(cart[i]||0)+1;updateCart();}
+
+function add(i){
+  cart[i]=(cart[i]||0)+1;
+  updateCart();
+}
+
+function changeQty(i,amount){
+  cart[i]+=amount;
+  if(cart[i]<=0) delete cart[i];
+  updateCart();
+}
+
 function updateCart(){
-let keys=Object.keys(cart);
-document.getElementById("cartItems").innerHTML=keys.length?keys.map(i=>`${items[i][0]} × ${cart[i]} = ₹${items[i][3]*cart[i]}`).join("<br>"):"अभी Cart खाली है।";
-let total=keys.reduce((s,i)=>s+items[i][3]*cart[i],0);
-document.getElementById("total").innerText="Total: ₹"+total+" (Demo)";
+  let keys=Object.keys(cart);
+  document.getElementById("cartItems").innerHTML=keys.length?
+    keys.map(i=>`
+      <div class="cart-line">
+        <span>${items[i][0]} x ${cart[i]}</span>
+        <span>₹${items[i][3]*cart[i]}</span>
+        <span class="qty">
+          <button onclick="changeQty(${i},-1)">−</button>
+          <button onclick="changeQty(${i},1)">+</button>
+        </span>
+      </div>`).join(""):"अभी Cart खाली है।";
+
+  let total=keys.reduce((s,i)=>s+items[i][3]*cart[i],0);
+  document.getElementById("total").innerText="Total: ₹"+total+" (Demo)";
 }
+
 function orderNow(){
-if(!Object.keys(cart).length){alert("पहले सामान Cart में जोड़ें");return;}
-let lines=Object.keys(cart).map(i=>items[i][0]+" x "+cart[i]+" = ₹"+items[i][3]*cart[i]);
-let total=Object.keys(cart).reduce((s,i)=>s+items[i][3]*cart[i],0);
-let msg="Morning Bell Shop Order%0A"+lines.join("%0A")+"%0ATotal: ₹"+total+"%0Aकृपया वास्तविक कीमत और डिलीवरी चार्ज की पुष्टि करें।";
-window.open("https://wa.me/919955009936?text="+msg,"_blank");
+  let keys=Object.keys(cart);
+  if(!keys.length){
+    alert("पहले सामान Cart में जोड़ें");
+    return;
+  }
+
+  let lines=keys.map(i=>
+    items[i][0]+" ("+items[i][1]+") x "+cart[i]+" = ₹"+items[i][3]*cart[i]
+  );
+
+  let total=keys.reduce((s,i)=>s+items[i][3]*cart[i],0);
+
+  let msg=
+    "Morning Bell Banuchhapar Order\n"+
+    lines.join("\n")+
+    "\nTotal: ₹"+total+
+    "\nPrices are demo prices. Please confirm actual price and delivery charge.";
+
+  window.open(
+    "https://wa.me/919955009936?text="+encodeURIComponent(msg),
+    "_blank"
+  );
 }
+
 showCategory("All");
 </script>
 </body>
